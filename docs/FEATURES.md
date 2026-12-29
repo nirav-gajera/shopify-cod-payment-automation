@@ -7,11 +7,11 @@
   - `templates/index.html`
 - **Dependencies:** `Flask`
 
-## 2. Real-time Streaming Logs
-- **Description:** Uses Server-Sent Events (SSE) to stream live processing logs and summary statistics to the web UI in real-time as orders are authenticated and marked paid.
+## 2. Real-time Streaming Logs & Live Summary Counts
+- **Description:** Uses Server-Sent Events (SSE) to stream live processing logs to the web UI. The backend emits an incremental `counts` event after **every individual order** outcome so the summary bar (Marked Paid / Already Paid / Not Found / Errors) updates in real-time, not only at the end of a batch.
 - **Related Files:**
-  - `app.py`
-  - `templates/index.html`
+  - `app.py` (`counts` event emitted per order inside `run()`)
+  - `templates/index.html` (`counts` event handler + `liveFileTotals` accumulator)
 
 ## 3. Excel Order Extraction Engine
 - **Description:** Scans target folder or parses uploaded `.xlsx` workbooks, dynamically matches headers for the order number key (case-insensitive `orderid`), deduplicates the numbers, and returns them for processing.
@@ -40,3 +40,8 @@
 - **Related Files:**
   - `mark_as_paid.py` (specifically `mark_as_paid()`)
 - **Dependencies:** `requests` (GraphQL)
+
+## 5. Dark / Light Theme Switcher
+- **Description:** A fixed pill button (top-right corner of the viewport) lets users toggle between a dark purple-tinted theme and a light purple-tinted theme. The chosen preference is stored in `localStorage` and applied via `data-theme` on the `<html>` element before first paint to prevent any flash of unstyled content (FOUC).
+- **Related Files:**
+  - `templates/index.html` (CSS variables, `html[data-theme="light"]` overrides, toggle button, theme-init inline script)
